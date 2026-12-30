@@ -12,6 +12,9 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Setup MSVC & Ninja
+        uses: ilammy/msvc-dev-cmd@v1
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
