@@ -1,0 +1,33 @@
+name: Build Windows x64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup dependencies
+        run: py -3 tools/setup_repo.py
+
+      - name: Configure CMake
+        run: cmake --preset x64-Clang-Release
+
+      - name: Build LibertyRecomp
+        run: cmake --build --preset x64-Clang-Release --target LibertyRecomp
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LibertyRecomp-Windows-x64
+          path: out/build/x64-Clang-Release/LibertyRecomp/
