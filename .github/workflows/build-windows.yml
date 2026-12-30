@@ -28,7 +28,7 @@ jobs:
         run: python tools/setup_repo.py
 
       - name: Configure CMake
-        run: cmake --preset x64-Clang-Release -DCMAKE_MAKE_PROGRAM=ninja.exe
+        run: cmake --preset x64-Clang-Release
 
       - name: Build LibertyRecomp
         run: cmake --build --preset x64-Clang-Release --target LibertyRecomp --parallel 2
